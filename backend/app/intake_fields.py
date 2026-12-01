@@ -365,6 +365,42 @@ class AwardInput(Intake):
     )
 
 
+class AwardBatchInput(Intake):
+    '赛程主管在颁奖批次中核对批次名称和颁奖台，由负责人执行核发批次。'
+    field_1: str = Field(
+        alias='批次名称',
+        min_length=1,
+    )
+    field_2: str = Field(
+        alias='颁奖台',
+        min_length=1,
+    )
+    field_3: str | None = Field(
+        alias='证书类型',
+        default=None,
+    )
+    field_4: str | None = Field(
+        alias='核发日期',
+        default=None,
+    )
+    field_5: str | None = Field(
+        alias='登记编号',
+        default=None,
+    )
+    field_6: str | None = Field(
+        alias='负责人',
+        default=None,
+    )
+    field_7: str | None = Field(
+        alias='生效版本',
+        default=None,
+    )
+    field_8: str | None = Field(
+        alias='备注说明',
+        default=None,
+    )
+
+
 class TimelineInput(Intake):
     '赛程主管在赛程时间线中核对节点名称和开始时间，由负责人执行确认节点。'
     field_1: str = Field(
@@ -579,6 +615,10 @@ class CertificateInput(Intake):
         alias='备注说明',
         default=None,
     )
+    field_9: str | None = Field(
+        alias='颁奖批次',
+        default=None,
+    )
 
 
 class SummaryInput(Intake):
@@ -664,6 +704,7 @@ PAYLOADS = {
     'ranking': RankingInput,
     'protest': ProtestInput,
     'award': AwardInput,
+    'award_batch': AwardBatchInput,
     'timeline': TimelineInput,
     'equipment': EquipmentInput,
     'volunteer': VolunteerInput,
